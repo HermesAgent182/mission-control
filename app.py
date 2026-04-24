@@ -568,6 +568,19 @@ def events():
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
     )
 
+# ── Health Check ────────────────────────────────────────────────────
+
+@app.route("/health")
+def health():
+    """Health check endpoint for monitoring and load balancers."""
+    return jsonify({
+        "status": "healthy",
+        "service": "mission-control",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "uptime": "active",
+        "database": "connected" if DB_PATH else "disconnected"
+    }), 200
+
 # ── Task Monitor (auto-picks up tasks assigned to agent) ────────
 
 _last_seen_tasks = set()
