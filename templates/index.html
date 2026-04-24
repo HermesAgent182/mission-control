@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Control</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>🛰️ Mission Control</h1>
+            <span class="subtitle">Your AI co-pilot workspace</span>
+        </div>
+        <div class="header-right">
+            <div id="status-indicator" class="status-badge idle">
+                <span class="status-dot"></span>
+                <span id="status-text">Idle</span>
+            </div>
+            <button id="add-task-btn" class="btn btn-primary">+ New Task</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="kanban">📋 Kanban Board</button>
+            <button class="tab-btn" data-tab="briefing">📊 Daily Briefing</button>
+        </nav>
+
+        <!-- Kanban View -->
+        <div class="tab-content active" id="tab-kanban">
+            <!-- Live Status Bar -->
+            <section class="live-status">
+            <div class="live-status-header">
+                <span class="pulse"></span>
+                <strong>Agent Status</strong>
+            </div>
+            <div class="live-status-body">
+                <span id="agent-phase" class="phase-badge">Waiting</span>
+                <span id="agent-message" class="agent-message">No active tasks</span>
+                <span id="agent-updated" class="agent-updated"></span>
+            </div>
+        </section>
+
+        <!-- Kanban Board -->
+        <section class="kanban-board">
+            <div class="kanban-column" data-status="todo" id="col-todo">
+                <div class="column-header">
+                    <span class="column-icon">📋</span>
+                    <h2>Todo <span class="count" id="count-todo">0</span></h2>
+                </div>
+                <div class="column-body" data-status="todo"></div>
+            </div>
+
+            <div class="kanban-column" data-status="in-progress" id="col-progress">
+                <div class="column-header">
+                    <span class="column-icon">⚡</span>
+                    <h2>In Progress <span class="count" id="count-progress">0</span></h2>
+                </div>
+                <div class="column-body" data-status="in-progress"></div>
+            </div>
+
+            <div class="kanban-column" data-status="done" id="col-done">
+                <div class="column-header">
+                    <span class="column-icon">✅</span>
+                    <h2>Done <span class="count" id="count-done">0</span></h2>
+                </div>
+                <div class="column-body" data-status="done"></div>
+            </div>
+        </section>
+
+        <!-- Activity Feed -->
+        <section class="activity-feed">
+            <h2>📡 Activity Log</h2>
+            <div id="activity-list" class="activity-list"></div>
+        </section>
+        </div>
+        <!-- /Kanban View -->
+
+        <!-- Briefing View -->
+        <div class="tab-content" id="tab-briefing">
+            <section class="briefing-section">
+                <div class="briefing-header">
+                    <h2>📊 Daily Briefing</h2>
+                    <span id="briefing-date" class="briefing-date"></span>
+                </div>
+
+                <!-- Market Watchlist -->
+                <div class="briefing-card">
+                    <h3>📈 Market Watchlist</h3>
+                    <div id="market-grid" class="market-grid">
+                        <div class="market-loading">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Agent Status -->
+                <div class="briefing-card">
+                    <h3>🤖 Agent Status</h3>
+                    <div id="briefing-agent-status" class="agent-status-card">
+                        <span class="status-dot idle"></span>
+                        <span id="briefing-agent-msg">No active tasks</span>
+                    </div>
+                </div>
+
+                <!-- Today's Tasks -->
+                <div class="briefing-card">
+                    <h3>📋 Today's Tasks</h3>
+                    <div class="briefing-tasks">
+                        <div class="briefing-task-group">
+                            <h4>🔵 In Progress</h4>
+                            <div id="briefing-in-progress" class="briefing-task-list"></div>
+                        </div>
+                        <div class="briefing-task-group">
+                            <h4>📝 Todo</h4>
+                            <div id="briefing-todo" class="briefing-task-list"></div>
+                        </div>
+                        <div class="briefing-task-group">
+                            <h4>✅ Done Today</h4>
+                            <div id="briefing-done" class="briefing-task-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Activity -->
+                <div class="briefing-card">
+                    <h3>📡 Today's Activity</h3>
+                    <div id="briefing-activity" class="briefing-activity"></div>
+                </div>
+
+                <!-- Weather -->
+                <div class="briefing-card">
+                    <h3>🌤️ Weather</h3>
+                    <div id="weather-widget" class="weather-widget">
+                        <div class="weather-loading">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- News -->
+                <div class="briefing-card">
+                    <h3>📰 News Feed</h3>
+                    <div id="news-widget" class="news-widget">
+                        <div class="news-loading">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- StockTwits Sentiment -->
+                <div class="briefing-card">
+                    <h3>💬 StockTwits Sentiment</h3>
+                    <div id="stocktwits-widget" class="stocktwits-widget">
+                        <div class="stocktwits-loading">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Economic Calendar -->
+                <div class="briefing-card">
+                    <h3>📅 Economic Calendar</h3>
+                    <div id="calendar-widget" class="calendar-widget">
+                        <div class="calendar-loading">Loading...</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- /Briefing View -->
+    </main>
+
+    <!-- New Task Modal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>New Task</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="task-form" onsubmit="createTask(event)">
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" id="task-title" required placeholder="What should we work on?">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="task-desc" rows="3" placeholder="Details, context, acceptance criteria..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Assignee</label>
+                        <select id="task-assignee">
+                            <option value="">Unassigned</option>
+                            <option value="agent">🤖 Agent (AI)</option>
+                            <option value="user">👤 User (Demir)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <select id="task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                            <option value="urgent">🔥 Urgent</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tags (comma-separated)</label>
+                    <input type="text" id="task-tags" placeholder="frontend, bug, feature...">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
